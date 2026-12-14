@@ -1,26 +1,16 @@
 :root {
-  --fundo: #fbf6ee;
-  --cartao: #ffffff;
-  --texto: #2b2a33;
-  --suave: #75707f;
-  --linha: #c9b9a3;
-  --sombra: 0 6px 18px rgba(80, 60, 30, 0.12);
-
-  --cor-pai: #3b82c4;
-  --cor-mae: #d6578a;
-  --cor-filha: #b35fd1;
-  --cor-filho: #2f9e74;
-  --cor-pet: #d08a1e;
+  --background: #fbf6ee;
+  --text: #2b2a33;
+  --muted: #75707f;
+  --accent: #3b82c4;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fundo: #1c1b22;
-    --cartao: #2a2932;
-    --texto: #f1eef6;
-    --suave: #a9a3b4;
-    --linha: #5c5666;
-    --sombra: 0 6px 18px rgba(0, 0, 0, 0.4);
+    --background: #1c1b22;
+    --text: #f1eef6;
+    --muted: #a9a3b4;
+    --accent: #7ab4e6;
   }
 }
 
@@ -32,239 +22,51 @@
 
 body {
   min-height: 100vh;
-  background: var(--fundo);
-  color: var(--texto);
+  background: var(--background);
+  color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Centraliza todo o conteúdo na tela */
-.pagina {
+/* Fills the screen: message in the center, footer at the bottom */
+.page {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 2.5rem;
   padding: 2rem 1rem;
   text-align: center;
 }
 
-.titulo {
-  font-size: clamp(1.8rem, 5vw, 2.6rem);
-  letter-spacing: 0.04em;
-}
-
-/* ---------- Árvore (linhas de conexão) ---------- */
-
-.arvore {
-  max-width: 100%;
-  overflow-x: auto;
-  padding-bottom: 0.5rem;
-}
-
-.arvore ul {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  padding-top: 24px;
-}
-
-/* max-content + margin auto evita cortar a esquerda quando houver rolagem */
-.arvore > ul {
-  width: max-content;
-  margin: 0 auto;
-  padding-top: 0;
-}
-
-.arvore li {
-  position: relative;
-  list-style: none;
+.hero {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 24px 8px 0;
-}
-
-/* Linha horizontal + linha vertical acima de cada item */
-.arvore li::before,
-.arvore li::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 50%;
-  width: 50%;
-  height: 24px;
-  border-top: 2px solid var(--linha);
-}
-
-.arvore li::after {
-  right: auto;
-  left: 50%;
-  border-left: 2px solid var(--linha);
-}
-
-.arvore li:only-child {
-  padding-top: 0;
-}
-
-.arvore li:only-child::before,
-.arvore li:only-child::after {
-  display: none;
-}
-
-.arvore li:first-child::before,
-.arvore li:last-child::after {
-  border: 0;
-}
-
-.arvore li:last-child::before {
-  border-right: 2px solid var(--linha);
-  border-radius: 0 8px 0 0;
-}
-
-.arvore li:first-child::after {
-  border-radius: 8px 0 0 0;
-}
-
-/* Linha vertical descendo do pai até os filhos */
-.arvore ul ul::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  height: 24px;
-  border-left: 2px solid var(--linha);
-}
-
-/* ---------- Casal ---------- */
-
-.casal {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.casal::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 10%;
-  right: 10%;
-  border-top: 2px solid var(--linha);
-  z-index: 0;
-}
-
-.uniao {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 2.2rem;
-  height: 2.2rem;
-  border-radius: 50%;
-  background: var(--fundo);
-  color: #e0475b;
-  font-size: 1.3rem;
-}
-
-/* ---------- Cartões ---------- */
-
-.membro {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-  width: 120px;
-  padding: 0.8rem 0.5rem 0.9rem;
-  background: var(--cartao);
-  border-top: 4px solid var(--cor, var(--linha));
-  border-radius: 14px;
-  box-shadow: var(--sombra);
-  transition: transform 0.2s ease;
-}
-
-.membro:hover {
-  transform: translateY(-4px);
-}
-
-.membro--pai   { --cor: var(--cor-pai); }
-.membro--mae   { --cor: var(--cor-mae); }
-.membro--filha { --cor: var(--cor-filha); }
-.membro--filho { --cor: var(--cor-filho); }
-.membro--pet   { --cor: var(--cor-pet); }
-
-/* Os ícones ficam alinhados pela base, então a diferença de altura aparece */
-.icone {
-  display: flex;
-  align-items: flex-end;
   justify-content: center;
-  height: 3.6rem;
-  font-size: 2.6rem;
-  line-height: 1;
+  gap: 1.5rem;
+  max-width: 40rem;
 }
 
-.icone svg {
-  height: 100%;
-  width: auto;
+.title {
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  letter-spacing: 0.02em;
 }
 
-.icone--adulto { font-size: 3.5rem; }   /* Kelvin e Giullia: mesmo tamanho */
-
-.icone--crianca svg { height: 82%; }
-
-.icone--gata {
-  filter: grayscale(1) brightness(1.35) contrast(0.9);   /* branca e cinza */
+.tagline {
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  line-height: 1.6;
+  color: var(--muted);
 }
 
-.nome {
-  margin-top: 0.3rem;
-  font-size: 1rem;
-  letter-spacing: 0.08em;
+.footer {
+  font-size: 0.95rem;
+  color: var(--muted);
 }
 
-.papel {
-  padding: 0.1rem 0.6rem;
-  border-radius: 999px;
-  background: var(--cor);
-  color: #fff;
-  font-size: 0.72rem;
+.footer a {
+  color: var(--accent);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
-.grupo {
-  position: relative;
-  z-index: 1;
-  padding: 0.4rem 1rem;
-  border: 2px dashed var(--cor-pet);
-  border-radius: 999px;
-  background: var(--cartao);
-  color: var(--cor-pet);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.85rem;
-}
-
-/* ---------- Telas pequenas ---------- */
-
-@media (max-width: 640px) {
-  .membro {
-    width: 92px;
-    padding: 0.6rem 0.3rem 0.7rem;
-  }
-
-  .arvore li {
-    padding-left: 4px;
-    padding-right: 4px;
-  }
-
-  .icone        { height: 2.8rem; font-size: 2rem; }
-  .icone--adulto { font-size: 2.7rem; }
-
-  .nome { font-size: 0.85rem; }
+.count {
+  color: var(--text);
 }
