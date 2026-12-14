@@ -1,12 +1,12 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Nossa Família",
+  title: "Coming soon",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt-BR">
+    <html lang="en">
       <body>{children}</body>
     </html>
   );
