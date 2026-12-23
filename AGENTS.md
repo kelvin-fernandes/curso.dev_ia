@@ -10,6 +10,8 @@ A website built as a learning project for the curso.dev/ia course (AI agents).
 npm run dev     # dev server
 npm run build   # production build
 npm run start   # serve the build
+npm run lint    # check the code with ESLint
+npm run format  # format the code with Prettier
 ```
 
 ## Conventions

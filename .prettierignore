@@ -1,0 +1,3 @@
+# Third-party skill, tracked by hash in skills-lock.json
+.agents/
+skills-lock.json

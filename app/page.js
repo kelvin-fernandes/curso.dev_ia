@@ -14,7 +14,7 @@ async function fetchPostCount() {
   try {
     const response = await fetch(
       `${TABNEWS_URL}/api/v1/contents?page=1&per_page=1&strategy=new`,
-      { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) }
+      { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) },
     );
     if (!response.ok) return null;
 
@@ -48,7 +48,9 @@ export default async function Home() {
               TabNews
             </a>{" "}
             already has{" "}
-            <strong className="count">{postCount.toLocaleString("en-US")}</strong>{" "}
+            <strong className="count">
+              {postCount.toLocaleString("en-US")}
+            </strong>{" "}
             posts.
           </p>
         ) : (
